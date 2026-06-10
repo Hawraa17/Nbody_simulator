@@ -1,0 +1,4 @@
+target,validation_rmse,mean_total_std,likelihood_sigma,source
+f_bound,0.024133805784383986,0.02530176378786564,0.02530176378786564,"max(validation_rmse, mean_validation_total_std)"
+sigma_v,0.41602857327794657,0.42538121342658997,0.42538121342658997,"max(validation_rmse, mean_validation_total_std)"
+r_h,0.38120862157809854,0.394686222076416,0.394686222076416,"max(validation_rmse, mean_validation_total_std)"
