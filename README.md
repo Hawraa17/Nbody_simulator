@@ -1,8 +1,8 @@
 
 
-This project builds a real physics N-body by generating data using a hypercube model using Jax-native simulation and leapfrog integration to move system through time and compute statistics. Then use neural network to train and predict simulation outputs using an emulator. Afterwards evaluates the results using an inference surrogate model. The aim of this project is to turn a slow star cluster simulation into a fast machine-learning model then use a fast model to recover original physical conditions that produced the cluster. 
+This project builds a real physics N-body by generating data using a hypercube model with Jax-native simulation and leapfrog integration to move system through time and compute statistics. Then build an emulator using neural network to train and predict simulation outputs. The results are then evaluated using an inference surrogate model. The aim of this project is to turn a slow star cluster simulation into a fast machine-learning model then use a fast model to recover original physical conditions that produced the cluster. 
 
-Technical skills : jax, leapfrog integration, equinox, optax, and numpyro, inference with Markov Chain Monte Carlo (MCMC). 
+Technical skills : JAX, leapfrog integration, Equinox, Optax, and NumPyro, inference with Markov Chain Monte Carlo (MCMC). 
 
 
 The following packages were used, refer to environment.yml for sepcific versions: 
@@ -25,15 +25,15 @@ To start
 ```
 python run.py cluster_energy
 ```
-2. Use simulator to make data using initial conditions generated. Note that this uses unitless parameters and internally converts producing a table with both parameters. Note, this takes system memory to run especially with higher number of simulations, lower dt, or higher time steps. Be careful what you try. 
+2. Use simulator to make data using initial conditions generated. Note that this uses unitless parameters and internally converts producing a table with both parameters. Note, this takes system memory to run especially with higher number of simulations, lower dt, or bigger time steps. The specified parameters should finish in less than 1 hour. 
 ```
 python run.py make_data
 ```
-3. Produce figures to produce summary statistics of the generated data. Expected results is to see the statistics stay within bounds and are not sparse. 
+3. Produce figures with summary statistics of the generated data. Expected results is to see the statistics stay within bounds and are not sparse. 
 ```
 python run.py make-figures
 ```
-4. Train a Neural Network (NN) emulator on the produced data. This trains NN, and produces and saves statistics saves model: 
+4. Train a Neural Network (NN) emulator on the produced data. This trains NN, and produces and saves statistics and model: 
 Baseline comparison -- you expect to see the NN out performs the other baseline methods.
 Validation Accuracy and calibration, likelihood widths stats that are printed and saved to use for inference. Expect to see r^2 values to be close to 1 for all stats. 
 ```
@@ -49,7 +49,7 @@ python run.py emulator_test
 python run.py run_inference
 ```
 
-To test the leapfrog integration, run the following command which test if the integration method keeps energy drift less than 1e-3.
+To test the leapfrog integration, run the following command to test if the integration method keeps energy drift less than 1e-3.
 ```
 python run.py test
 ```
